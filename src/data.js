@@ -93,3 +93,80 @@ export const resources = [
 export const aboutData = {
   about: "I am a passionate engineer and recruiter specializing in technology talent acquisition. I love connecting talented individuals with amazing job opportunities. Always eager to learn and share knowledge.",
 };
+export const experiences = [
+  {
+    id: 1,
+    position: "Frontend Developer",
+    company: "Tech Solutions Inc.",
+    duration: "January 2020 - Present",
+    description: "Developing and maintaining web applications using React, JavaScript, and Tailwind CSS. Collaborating with the design and backend teams to implement user-friendly and responsive interfaces.",
+  },
+  {
+    id: 2,
+    position: "UI/UX Designer",
+    company: "Creative Studio",
+    duration: "May 2018 - December 2019",
+    description: "Designed user-centric web and mobile interfaces, conducted user research, and developed wireframes and prototypes. Improved the design process, leading to a 20% increase in user engagement.",
+  },
+  {
+    id: 3,
+    position: "Junior Web Developer",
+    company: "Innovatech Solutions",
+    duration: "June 2016 - April 2018",
+    description: "Assisted in the development of e-commerce platforms and content management systems using HTML, CSS, and PHP. Participated in code reviews and contributed to the optimization of existing projects.",
+  },
+];
+
+export const education = [
+  {
+    id: 1,
+    degree: "Bachelor of Science in Computer Science",
+    institution: "XYZ University",
+    duration: "2016 - 2020",
+    description: "Focused on software development, data structures, and algorithms.",
+    level: "Bachelor", // Icon will be mapped based on this
+  },
+  {
+    id: 2,
+    degree: "Master of Business Administration",
+    institution: "ABC Business School",
+    duration: "2021 - 2023",
+    description: "Specialized in marketing and business analytics.",
+    level: "Master",
+  },
+  {
+    id: 3,
+    degree: "High School Diploma",
+    institution: "123 High School",
+    duration: "2012 - 2016",
+    description: "Graduated with honors in the science stream.",
+    level: "High School",
+  },
+];
+
+export const reviews = [
+  {
+    id: 1,
+    feedback: "Great technical skills and a positive attitude!",
+    recruiter: "John Doe, Senior Recruiter at Tech Corp",
+    rating: 5,
+    date: "2024-10-01",
+  },
+  {
+    id: 2,
+    feedback: "Strong candidate, but could improve communication in technical terms.",
+    recruiter: "Jane Smith, HR Manager at Innovate Inc.",
+    rating: 4,
+    date: "2024-09-28",
+  },
+  {
+    id: 3,
+    feedback: "Demonstrated excellent problem-solving skills during the interview.",
+    recruiter: "Emily Johnson, Lead Recruiter at Creative Solutions",
+    rating: 5,
+    date: "2024-09-25",
+  },
+];
+
+
+

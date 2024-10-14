@@ -31,7 +31,7 @@ const AnalyticsSection = () => {
       </div>
 
       {/* Button */}
-      <button className="mt-8 bg-var(--primary-color) text-white font-semibold px-6 py-3 rounded-lg transition-all duration-300 hover:bg-var(--hover-color) focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-var(--hover-color)">
+      <button className="mt-8 bg-var(--primary-color) text-black font-semibold px-6 py-3 rounded-lg transition-all duration-300 hover:bg-var(--hover-color) focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-var(--hover-color)">
         View Full Analytics
       </button>
     </div>

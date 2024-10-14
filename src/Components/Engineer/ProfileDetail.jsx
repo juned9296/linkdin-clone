@@ -25,7 +25,7 @@ const ProfileDetail = () => {
 
   return (
     <div className="bg-[var(--bg-color)] min-h-screen p-6">
-      <div className="container mx-auto max-w-4xl bg-white shadow-lg rounded-lg p-4">
+      <div className="container mx-auto max-w-4xl  shadow-lg rounded-lg p-4">
         <ProfileCard profileData={profileData} style={{ width: "100%" }} />
 
         <AnalyticsSection profileData={profileData} />

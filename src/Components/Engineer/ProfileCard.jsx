@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Star, MessageCircle, DollarSign, Clock } from "lucide-react";
-import img1 from "../assets/logo.jpeg";
-import banner from "../assets/img1.jpeg";
+import img1 from "../../assets/logo.jpeg";
+import banner from "../../assets/img1.jpeg";
 
 const ProfileCard = () => {
   const navigate = useNavigate();

@@ -1,5 +1,3 @@
-
-
 export const dummyPosts = [
   {
     id: 1,
@@ -28,6 +26,7 @@ export const dummyPosts = [
   },
 ];
 
+// Trending topics with unique IDs and links
 export const trendingTopics = [
   { id: 1, title: "India's top 20 startups", link: "#startups" },
   { id: 2, title: "Wedding business", link: "#wedding" },
@@ -35,3 +34,62 @@ export const trendingTopics = [
   { id: 4, title: "Startup funding", link: "#funding" },
   { id: 5, title: "Hybrid cars", link: "#hybridcars" },
 ];
+
+// Profile data for analytics section
+export const profileData = {
+  name: "John Doe",
+  profileViews: 24, // Number of profile views
+  postImpressions: 0, // Number of post impressions
+  searchAppearances: 8, // Number of search appearances
+};
+
+// Adding resources
+export const resources = [
+  {
+    id: 1,
+    name: "React Documentation",
+    icon: "react",
+    link: "https://reactjs.org",
+  },
+  {
+    id: 2,
+    name: "Tailwind CSS Documentation",
+    icon: "tailwind",
+    link: "https://tailwindcss.com",
+  },
+  {
+    id: 3,
+    name: "JavaScript Info",
+    icon: "book",
+    link: "https://javascript.info",
+  },
+  {
+    id: 4,
+    name: "MDN Web Docs",
+    icon: "book-open",
+    link: "https://developer.mozilla.org",
+  },
+  {
+    id: 5,
+    name: "FreeCodeCamp",
+    icon: "code",
+    link: "https://www.freecodecamp.org",
+  },
+  {
+    id: 6,
+    name: "Codecademy",
+    icon: "laptop",
+    link: "https://www.codecademy.com",
+  },
+  {
+    id: 7,
+    name: "Udemy Courses",
+    icon: "video",
+    link: "https://www.udemy.com",
+  },
+];
+
+// Sample about data
+export const aboutData = {
+  about: "I am a passionate engineer and recruiter specializing in technology talent acquisition. I love connecting talented individuals with amazing job opportunities. Always eager to learn and share knowledge.",
+};

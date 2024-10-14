@@ -3,9 +3,9 @@ import ProfileCard from "./ProfileCard";
 import CreatePost from "./CreatePost";
 import PostFeed from "./PostFeed";
 import TrendingSection from "./TrendingSection";
-import {dummyPosts} from "../data";
+import {dummyPosts} from "../../data";
 
-const HomePage = () => {
+const EngineerHome= () => {
   console.log("Initial posts:", dummyPosts); // Log to verify it's an array
   console.log('Type of dummyPosts:', Array.isArray(dummyPosts)); // Should log true
 
@@ -21,8 +21,8 @@ const HomePage = () => {
     };
 
     setPosts((prevPosts) => {
-      console.log('Previous posts:', prevPosts); 
-      return [newPost, ...prevPosts];
+      console.log('Previous posts:', prevPosts); // Log previous posts
+      return [newPost, ...prevPosts]; // Return the new state
     });
   };
 
@@ -53,4 +53,4 @@ const HomePage = () => {
   );
 };
 
-export default HomePage;
+export default EngineerHome;

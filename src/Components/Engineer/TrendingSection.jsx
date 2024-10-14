@@ -1,5 +1,5 @@
 import React from "react";
-import { trendingTopics } from "../data"; 
+import { trendingTopics } from "../../data"; 
 
 const TrendingSection = () => {
   return (

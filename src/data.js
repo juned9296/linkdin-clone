@@ -38,10 +38,14 @@ export const trendingTopics = [
 // Profile data for analytics section
 export const profileData = {
   name: "John Doe",
-  profileViews: 24, // Number of profile views
-  postImpressions: 0, // Number of post impressions
-  searchAppearances: 8, // Number of search appearances
+  profileViews: 24,               // Number of profile views
+  postImpressions: 120,           // Number of post impressions
+  searchAppearances: 8,           // Number of search appearances
+  profileViewsGrowth: 15,         // Growth percentage for profile views
+  impressionsGrowth: 25,          // Growth percentage for post impressions
+  searchGrowth: 10,               // Growth percentage for search appearances
 };
+
 
 // Adding resources
 export const resources = [

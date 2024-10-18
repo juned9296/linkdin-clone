@@ -5,17 +5,26 @@
 @tailwind utilities;
 
 body {
-  background-color: #F4F2EE;
+  background-color: #F4F2EE; 
 }
 
 :root {
-  --bg-color: #f9fafb;
-  --text-color: #111827;
-  --primary-color: #0a66c2; 
-  --hover-color: #004182;
-  --button-text-color: white;
-  --input-bg-color: #e5e7eb;
-  --input-text-color: #374151;
-  --primary-font: 'Poppins', sans-serif;
-  --heading-font: 'Satisfy', cursive;
+  --bg-color: #f9fafb; /* Card background color */
+  --text-color: #111827; /* Text color */
+  --primary-color: #0a66c2; /* Primary color for buttons */
+  --hover-color: #004182; /* Hover color for buttons */
+  --button-text-color: white; /* Text color for buttons */
+  --input-bg-color: #e5e7eb; /* Input background color */
+  --input-text-color: #374151; /* Input text color */
+  --primary-font: 'Poppins', sans-serif; /* Primary font */
+  --heading-font: 'Satisfy', cursive; /* Heading font */
+}
+
+
+h3 {
+  font-family: var(--heading-font);
+}
+
+body {
+  font-family: var(--primary-font);
 }

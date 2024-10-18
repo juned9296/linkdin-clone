@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 import AnalyticsSection from "./AnalyticsSection";
-import ResourcesSection from "./ResourcesSection";
+import SkillsSection from "./SkillsSection";
 import AboutSection from "./AboutSection";
 import ExperienceSection from "./ExperienceSection";
 import EducationSection from "./EducationSection";
@@ -24,13 +24,13 @@ const ProfileDetail = () => {
   });
 
   return (
-    <div className="bg-[var(--bg-color)] min-h-screen p-6">
-      <div className="container mx-auto max-w-4xl  shadow-lg rounded-lg p-4">
+    <div className=" min-h-screen p-6">
+      <div className="container mx-auto max-w-4xl   rounded-lg p-4">
         <ProfileCard profileData={profileData} style={{ width: "100%" }} />
 
         <AnalyticsSection profileData={profileData} />
 
-        <ResourcesSection resources={profileData.resources} />
+        <SkillsSection resources={profileData.resources} />
 
         <AboutSection
           about={profileData.about}

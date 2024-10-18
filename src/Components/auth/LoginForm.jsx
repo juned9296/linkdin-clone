@@ -74,20 +74,31 @@ const LoginForm = ({ loginType }) => {
 
       <button
         type="submit"
-        className="w-full p-3 rounded-lg transition-all"
+        className="w-full p-3 rounded-lg transition-all flex items-center justify-center"
         style={{
           backgroundColor: "var(--primary-color)",
           color: "var(--button-text-color, white)",
           fontFamily: "var(--primary-font, 'Poppins', sans-serif)",
         }}
-        onMouseOver={(e) =>
-          (e.target.style.backgroundColor = "var(--hover-color)")
-        }
-        onMouseOut={(e) =>
-          (e.target.style.backgroundColor = "var(--primary-color)")
-        }
+        onMouseOver={(e) => {
+          if (!loading) {
+            e.target.style.backgroundColor = "var(--hover-color)";
+          }
+        }}
+        onMouseOut={(e) => {
+          if (!loading) {
+            e.target.style.backgroundColor = "var(--primary-color)";
+          }
+        }}
       >
-        {loading ? <Loader className="size-5 animate-spin" /> : "Sign In"}
+        {loading ? (
+          <div className="flex items-center justify-center">
+            <Loader className="animate-spin text-white" style={{ marginRight: '8px' }} />
+            Loading...
+          </div>
+        ) : (
+          "Login"
+        )}
       </button>
     </form>
   );

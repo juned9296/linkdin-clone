@@ -4,6 +4,7 @@ import CreatePost from "./CreatePost";
 import PostFeed from "./PostFeed";
 import TrendingSection from "./TrendingSection";
 import {dummyPosts} from "../../data";
+import PricingCard from "./PricingCard";
 
 const EngineerHome= () => {
   console.log("Initial posts:", dummyPosts); // Log to verify it's an array
@@ -32,6 +33,7 @@ const EngineerHome= () => {
         {/* ProfileCard on the left side */}
         <div className="w-full lg:w-2/5 mb-4 lg:mb-0 lg:sticky lg:top-0">
           <ProfileCard />
+          <PricingCard/>
         </div>
 
         {/* CreatePost and PostFeed in the middle */}

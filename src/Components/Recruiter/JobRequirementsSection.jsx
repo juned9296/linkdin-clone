@@ -1,120 +1,207 @@
 import React, { useState } from "react";
+import { Briefcase, MapPin, EyeOff, Save, Edit, CheckCircle } from "lucide-react";
 
-const JobRequirementsSection = ({ requirements, onApply, onUpdate }) => {
-  const [currentRequirements, setCurrentRequirements] = useState(requirements);
-  const [newRequirement, setNewRequirement] = useState({
-    title: "",
-    numberOfHires: "",
-    budget: "",
-    skills: "",
-    location: "",
-  });
+// Toast Component
+const Toast = ({ message, onClose }) => {
+  return (
+    <div className="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg">
+      <span>{message}</span>
+      <button className="ml-4 text-lg font-bold" onClick={onClose}>
+        ×
+      </button>
+    </div>
+  );
+};
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setNewRequirement((prev) => ({ ...prev, [name]: value }));
+const JobRequirementsSection = () => {
+  const [isEditing, setIsEditing] = useState(false);
+  const [isApplied, setIsApplied] = useState(false);
+  const [showToast, setShowToast] = useState(false);
+
+  // Job data states
+  const [jobTitle, setJobTitle] = useState("Frontend Developer");
+  const [companyName, setCompanyName] = useState("Tech Solutions Inc.");
+  const [experience, setExperience] = useState("2-3 years");
+  const [salary, setSalary] = useState("$60,000 - $80,000");
+  const [location, setLocation] = useState("New York, NY");
+  const [description, setDescription] = useState(
+    "We are looking for a skilled Frontend Developer to join our team. You will be responsible for building user interfaces and ensuring a seamless user experience."
+  );
+  const [tags, setTags] = useState(["JavaScript", "React", "CSS", "HTML"]);
+  const [newTag, setNewTag] = useState("");
+
+  const handleApplyNow = () => {
+    setIsApplied(true);
+    setShowToast(true);
+    setTimeout(() => {
+      setShowToast(false);
+    }, 3000); // Auto-hide toast after 3 seconds
   };
 
-  const handleAddRequirement = () => {
-    if (newRequirement.title.trim()) {
-      const updatedRequirements = [...currentRequirements, newRequirement];
-      setCurrentRequirements(updatedRequirements);
-      onUpdate(updatedRequirements); // Call the update function
-      setNewRequirement({
-        title: "",
-        numberOfHires: "",
-        budget: "",
-        skills: "",
-        location: "",
-      });
+  const handleEditToggle = () => {
+    setIsEditing(!isEditing);
+  };
+
+  const handleSave = () => {
+    setIsEditing(false);
+  };
+
+  const handleTagChange = (index, value) => {
+    const updatedTags = [...tags];
+    updatedTags[index] = value;
+    setTags(updatedTags);
+  };
+
+  const handleAddTag = () => {
+    if (newTag.trim() !== "") {
+      setTags([...tags, newTag.trim()]);
+      setNewTag("");
     }
   };
 
-  const handleDeleteRequirement = (index) => {
-    const updatedRequirements = currentRequirements.filter((_, i) => i !== index);
-    setCurrentRequirements(updatedRequirements);
-    onUpdate(updatedRequirements); // Call the update function
-  };
-
   return (
-    <div className="bg-white p-6 rounded-lg shadow-lg">
-      <h3 className="text-2xl font-semibold text-gray-800 mb-4">Job Requirements</h3>
-      <ul className="space-y-4 mb-4">
-        {currentRequirements.map((req, index) => (
-          <li key={index} className="bg-gray-100 p-4 rounded flex justify-between items-center">
-            <div>
-              <strong className="text-lg">{req.title}</strong><br />
-              <span className="text-gray-600">Hires: {req.numberOfHires}</span> | 
-              <span className="text-gray-600"> Budget: {req.budget}</span> | 
-              <span className="text-gray-600"> Skills: {req.skills}</span> | 
-              <span className="text-gray-600"> Location: {req.location}</span>
-            </div>
-            <div>
-              <button
-                className="ml-2 bg-blue-600 text-white py-1 px-3 rounded hover:bg-blue-700"
-                onClick={() => onApply(req)}
-              >
-                Apply
-              </button>
-              <button
-                className="ml-2 text-red-600 hover:text-red-800"
-                onClick={() => handleDeleteRequirement(index)}
-              >
-                Delete
-              </button>
-            </div>
-          </li>
-        ))}
-      </ul>
+    <div className="w-full">
+      <h1 className="text-2xl font-bold mb-4">Available Job</h1>
+      <div className="bg-white shadow-lg p-6 rounded-xl hover:shadow-xl transition-shadow relative">
+        <div className="flex justify-between items-start">
+          <div>
+            {isEditing ? (
+              <input
+                type="text"
+                value={jobTitle}
+                onChange={(e) => setJobTitle(e.target.value)}
+                className="text-xl font-bold text-gray-800 border p-2 rounded-md w-full"
+              />
+            ) : (
+              <h3 className="text-xl font-bold text-gray-800">{jobTitle}</h3>
+            )}
+            {isEditing ? (
+              <input
+                type="text"
+                value={companyName}
+                onChange={(e) => setCompanyName(e.target.value)}
+                className="text-gray-500 border p-2 rounded-md w-full mt-1"
+              />
+            ) : (
+              <p className="text-gray-500">{companyName}</p>
+            )}
+          </div>
+        </div>
 
-      <div className="border-t pt-4">
-        <h4 className="text-xl font-semibold mb-2">Add New Requirement</h4>
-        <input
-          type="text"
-          name="title"
-          placeholder="Job Title"
-          value={newRequirement.title}
-          onChange={handleInputChange}
-          className="border p-2 rounded w-full mb-2"
-        />
-        <input
-          type="number"
-          name="numberOfHires"
-          placeholder="Number of Hires"
-          value={newRequirement.numberOfHires}
-          onChange={handleInputChange}
-          className="border p-2 rounded w-full mb-2"
-        />
-        <input
-          type="text"
-          name="budget"
-          placeholder="Budget"
-          value={newRequirement.budget}
-          onChange={handleInputChange}
-          className="border p-2 rounded w-full mb-2"
-        />
-        <input
-          type="text"
-          name="skills"
-          placeholder="Required Skills"
-          value={newRequirement.skills}
-          onChange={handleInputChange}
-          className="border p-2 rounded w-full mb-2"
-        />
-        <input
-          type="text"
-          name="location"
-          placeholder="Location"
-          value={newRequirement.location}
-          onChange={handleInputChange}
-          className="border p-2 rounded w-full mb-2"
-        />
-        <button
-          className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition"
-          onClick={handleAddRequirement}
-        >
-          Add Requirement
-        </button>
+        <div className="mt-4 space-y-2">
+          {isEditing ? (
+            <input
+              type="text"
+              value={experience}
+              onChange={(e) => setExperience(e.target.value)}
+              className="text-gray-700 border p-2 rounded-md w-full"
+            />
+          ) : (
+            <div className="flex items-center space-x-2">
+              <Briefcase className="w-5 h-5 text-gray-600" />
+              <span className="text-gray-700">{experience}</span>
+            </div>
+          )}
+          {isEditing ? (
+            <input
+              type="text"
+              value={salary}
+              onChange={(e) => setSalary(e.target.value)}
+              className="text-gray-700 border p-2 rounded-md w-full"
+            />
+          ) : (
+            <div className="flex items-center space-x-2">
+              <Briefcase className="w-5 h-5 text-gray-600" />
+              <span className="text-gray-700">{salary}</span>
+            </div>
+          )}
+          {isEditing ? (
+            <input
+              type="text"
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+              className="text-gray-700 border p-2 rounded-md w-full"
+            />
+          ) : (
+            <div className="flex items-center space-x-2">
+              <MapPin className="w-5 h-5 text-gray-600" />
+              <span className="text-gray-700">{location}</span>
+            </div>
+          )}
+          {isEditing ? (
+            <textarea
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              className="text-gray-700 border p-2 rounded-md w-full mt-2"
+              rows="3"
+            />
+          ) : (
+            <p className="mt-2 text-gray-700">{description}</p>
+          )}
+        </div>
+
+        {/* Job tags */}
+        <div className=" flex flex-wrap gap-2 mt-4">
+          {isEditing ? (
+            <>
+              {tags.map((tag, index) => (
+                <input
+                  key={index}
+                  type="text"
+                  value={tag}
+                  onChange={(e) => handleTagChange(index, e.target.value)}
+                  className="bg-gray-200 px-3 py-1 rounded-full text-sm border"
+                />
+              ))}
+              <input
+                type="text"
+                value={newTag}
+                onChange={(e) => setNewTag(e.target.value)}
+                onKeyPress={(e) => e.key === "Enter" && handleAddTag()}
+                placeholder="Add new tag"
+                className="bg-gray-200 px-3 py-1 rounded-full text-sm border"
+              />
+              <button
+                onClick={handleAddTag}
+                className="bg-blue-500 text-white px-3 py-1 rounded-full text-sm"
+              >
+                Add
+              </button>
+            </>
+          ) : (
+            tags.map((tag, index) => (
+              <span key={index} className="bg-gray-200 px-3 py-1 rounded-full text-sm">
+                {tag}
+              </span>
+            ))
+          )}
+        </div>
+
+        {/* Actions and time posted */}
+        <div className="mt-4 flex justify-between items-center">
+          <span className="text-gray-500 text-sm">2 days ago</span>
+          <div className="flex space-x-4">
+            <button className="text-gray-600 flex items-center hover:text-gray-800">
+              <EyeOff className="w-5 h-5 mr-1" />
+              Hide
+            </button>
+            <button onClick={handleSave} className="text-gray-600 flex items-center hover:text-gray-800">
+              <Save className="w-5 h-5 mr-1" />
+              Save
+            </button>
+            <button onClick={handleEditToggle} className="text-gray-600 flex items-center hover:text-gray-800">
+              <Edit className="w-5 h-5 mr-1" />
+              Edit
+            </button>
+            <button onClick={handleApplyNow} className="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-lg flex items-center">
+              <CheckCircle className="w-5 h-5 mr-1" />
+              Apply Now
+            </button>
+          </div>
+        </div>
+
+        {/* Toast Notification */}
+        {showToast && <Toast message="You applied successfully!" onClose={() => setShowToast(false)} />}
       </div>
     </div>
   );

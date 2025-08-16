@@ -3,7 +3,7 @@ import LoginForm from "../../Components/auth/LoginForm";
 import { useState } from "react";
 
 const LoginPage = () => {
-  const [loginType, setLoginType] = useState("engineer"); // Default login type
+  const [loginType, setLoginType] = useState("student"); 
   const navigate = useNavigate();
 
   const handleLoginTypeChange = (type) => {
@@ -29,7 +29,7 @@ const LoginPage = () => {
               </div>
               <div className='relative flex justify-center text-sm'>
                 <span className='px-2 bg-white text-gray-500'>
-                  New to Acs Engineers Hub?
+                  New to IETE?
                 </span>
               </div>
             </div>
@@ -43,16 +43,16 @@ const LoginPage = () => {
             </div>
             <div className='mt-6 grid grid-cols-2 gap-4'>
               <button
-                onClick={() => handleLoginTypeChange("recruiter")}
+                onClick={() => handleLoginTypeChange("student")}
                 className='w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-blue-600  hover:bg-gray-50'
               >
-                Recruiter Login
+                Student Login
               </button>
               <button
-                onClick={() => handleLoginTypeChange("engineer")}
+                onClick={() => handleLoginTypeChange("Teacher")}
                 className='w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-blue-600  hover:bg-gray-50'
               >
-                Engineer Login
+                Teacher Login
               </button>
             </div>
           </div>

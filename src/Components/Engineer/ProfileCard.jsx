@@ -11,7 +11,7 @@ const ProfileCard = () => {
   const usersData = [
     {
       id: 1,
-      name: "Juned Ahmad",
+      name: "WebX Learner",
       bio: "MERN Stack Developer | Student at Bits Engineering College, Ghaziabad || Frontend Developer || DSA || SQL || OOPS || DBMS || React.js || 3 ⭐ Codechef || 5 ⭐ Hackerrank",
       profileImage: img1,
       location: "Delhi, India",

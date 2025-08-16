@@ -43,7 +43,7 @@ const LoginForm = ({ loginType }) => {
           fontFamily: "var(--heading-font, 'Satisfy', cursive)",
         }}
       >
-        Welcome Back {loginType === "recruiter" ? "Recruiter" : "Engineer"}
+        Welcome Back {loginType === "student" ? "Student" : "Teacher"}
       </h2>
 
       <input

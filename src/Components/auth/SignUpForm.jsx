@@ -52,7 +52,7 @@ const SignUpForm = () => {
           fontFamily: "var(--heading-font, 'Satisfy', cursive)", 
         }}
       >
-        Join ACS Engineer Hub
+        Register in IETE
       </h2>
 
       <input

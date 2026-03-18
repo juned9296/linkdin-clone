@@ -26,7 +26,7 @@ export const dummyPosts = [
   },
 ];
 
-// Trending topics with unique IDs and links
+
 export const trendingTopics = [
   { id: 1, title: "India's top 20 startups", link: "#startups" },
   { id: 2, title: "Wedding business", link: "#wedding" },
